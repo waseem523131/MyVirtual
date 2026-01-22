@@ -1,0 +1,131 @@
+{% extends 'sidebar.html'%}
+{% load static %}
+{% block content %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'css/style_about.css' %}">
+
+<div class="background-effects">
+    <div class="gradient-orb orb-1"></div>
+    <div class="gradient-orb orb-2"></div>
+    <div class="gradient-orb orb-3"></div>
+</div>
+
+<main>
+    <section class="hero-section">
+        <div class="hero-content">
+            <h1 class="hero-title">
+                <span class="title-line">مرحباً بكم في</span>
+                <span class="title-highlight">مستقبل التسوق</span>
+            </h1>
+            <p class="hero-subtitle">
+                في <strong>متجر الجيل القادم</strong>، نحن لا نبيع منتجات فحسب، بل نصنع تجارب تسوق استثنائية.
+                نؤمن بأن كل عملية شراء يجب أن تكون رحلة استكشافية مليئة بالإثارة والجودة.
+            </p>
+        </div>
+    </section>
+
+    <section class="intro">
+        <div class="section-header">
+            <i class="fas fa-star section-icon"></i>
+            <h2>من نحن</h2>
+        </div>
+        <div class="content-grid">
+            <div class="content-card">
+                <i class="fas fa-lightbulb card-icon"></i>
+                <h3>الابتكار</h3>
+                <p>من خلال تركيزنا على الابتكار والتفاصيل الدقيقة، نقدم لكم تشكيلة منتقاة بعناية
+                تجمع بين أحدث صيحات التكنولوجيا والتصميم العصري الذي يلبي تطلعاتكم وأعلى معايير الجودة.</p>
+            </div>
+            <div class="content-card">
+                <i class="fas fa-heart card-icon"></i>
+                <h3>مهمتنا</h3>
+                <p>مهمتنا تتمثل في إثراء حياتكم من خلال منتجات استثنائية وخدمة لا تُضاهى،
+                حيث نضع رضاكم في مقدمة أولوياتنا ونسعى جاهدين لتجاوز توقعاتكم في كل مرة.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="features">
+        <div class="section-header">
+            <i class="fas fa-gem section-icon"></i>
+            <h2>مميزاتنا</h2>
+        </div>
+        <div class="feature-box">
+            <div class="feature">
+                <div class="feature-icon">
+                    <i class="fas fa-award"></i>
+                </div>
+                <h3>جودة لا مثيل لها</h3>
+                <p>نختار منتجاتنا بعناية فائقة لضمان أعلى مستويات الجودة والكفاءة.</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">
+                    <i class="fas fa-headset"></i>
+                </div>
+                <h3>خدمة عملاء متميزة</h3>
+                <p>فريق دعم على أعلى مستوى لمساعدتك في كل ما تحتاجه.</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">
+                    <i class="fas fa-shipping-fast"></i>
+                </div>
+                <h3>شحن سريع وآمن</h3>
+                <p>نسلم طلباتك في أسرع وقت مع ضمان وصولها بحالة مثالية.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="links">
+        <div class="section-header">
+            <i class="fas fa-handshake section-icon"></i>
+            <h2>شركاؤنا</h2>
+        </div>
+        <div class="links-content">
+            <p>
+                نتعاون مع أفضل الموردين العالميين لضمان جودة منتجاتنا. يمكنكم زيارة:
+            </p>
+            <a href="https://www.amazon.sa" target="_blank" class="partner-link">
+                <i class="fab fa-amazon"></i>
+                <span>أمازون السعودية</span>
+                <i class="fas fa-external-link-alt"></i>
+            </a>
+        </div>
+    </section>
+
+    <section class="message">
+        <div class="section-header">
+            <i class="fas fa-quote-right section-icon"></i>
+            <h2>كلمة أخيرة</h2>
+        </div>
+        <div class="message-content">
+            <p>
+                نشكركم لاختياركم <strong>متجر الجيل القادم</strong> وجهتكم المفضلة للتسوق.
+                نعدكم بأننا سنواصل السعي لتطوير خدماتنا وتوسعة نطاق منتجاتنا لتلبية جميع احتياجاتكم.
+            </p>
+            <p class="highlight-message">
+                <i class="fas fa-sparkles"></i>
+                <span class="highlight">نورتونا بوجودكم</span> ونتمنى لكم تجربة تسوق استثنائية تليق بذوقكم الرفيع.
+                تذكروا دائماً أن مستقبل التسوق يبدأ هنا، ومعكم.
+            </p>
+        </div>
+    </section>
+</main>
+
+<footer class="about-footer">
+    <div class="footer-content">
+        <div class="footer-header">
+            <i class="fas fa-code"></i>
+            <h2>م. وسيم عايش</h2>
+        </div>
+        <p>تم تصميم وتطوير هذا المشروع بأكمله بواسطة <strong>وسيم عايش</strong> كمشروع متكامل ي showcase المهارات التقنية والتصميمية</p>
+        <div class="back-link">
+            <a href="{% url 'index' %}" class="back-btn">
+                <i class="fas fa-home"></i>
+                <span>العودة إلى الصفحة الرئيسية</span>
+            </a>
+        </div>
+    </div>
+</footer>
+
+{% endblock content %}

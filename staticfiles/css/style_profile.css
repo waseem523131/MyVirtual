@@ -1,0 +1,881 @@
+     :root {
+        --primary: #00f5d4;
+        --secondary: #9b5de5;
+        --accent: #f15bb5;
+        --gold: #FFD700;
+        --platinum: #E5E4E2;
+        --diamond: #B9F2FF;
+        --dark: #0a0a0a;
+        --light: #ffffff;
+        --gradient-1: linear-gradient(135deg, #00f5d4 0%, #9b5de5 50%, #f15bb5 100%);
+        --gradient-2: linear-gradient(135deg, #9b5de5 0%, #00f5d4 100%);
+        --gradient-3: linear-gradient(135deg, #f15bb5 0%, #9b5de5 100%);
+        --gradient-gold: linear-gradient(135deg, #FFD700, #FFA500, #FF8C00);
+        --gradient-platinum: linear-gradient(135deg, #E5E4E2, #C0C0C0, #A9A9A9);
+        --gradient-diamond: linear-gradient(135deg, #B9F2FF, #89CFF0, #0077B6);
+        --shadow: 0 20px 50px rgba(0, 245, 212, 0.5);
+        --transition: all 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+        --neon-glow: 0 0 30px var(--primary),
+                     0 0 60px rgba(0, 245, 212, 0.4),
+                     0 0 100px rgba(0, 245, 212, 0.2);
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Poppins', sans-serif;
+        background: var(--dark);
+        color: var(--light);
+        min-height: 100vh;
+        overflow-x: hidden;
+        position: relative;
+    }
+
+    /* تحسينات شاملة */
+    ::selection {
+        background: var(--primary);
+        color: var(--dark);
+    }
+
+    /* خلفية متطورة */
+    .cosmic-background {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -3;
+        background: 
+            radial-gradient(circle at 20% 80%, rgba(0, 245, 212, 0.1) 0%, transparent 50%),
+            radial-gradient(circle at 80% 20%, rgba(155, 93, 229, 0.1) 0%, transparent 50%),
+            radial-gradient(circle at 40% 40%, rgba(241, 91, 181, 0.1) 0%, transparent 50%),
+            linear-gradient(135deg, #0a0a0a 0%, #111 50%, #0a0a0a 100%);
+    }
+
+    /* طبقات النجوم */
+    .stars-layer-1, .stars-layer-2, .stars-layer-3 {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -2;
+    }
+
+    .star {
+        position: absolute;
+        background: white;
+        border-radius: 50%;
+    }
+
+    .stars-layer-1 .star { animation: twinkle 4s infinite; }
+    .stars-layer-2 .star { animation: twinkle 6s infinite 2s; }
+    .stars-layer-3 .star { animation: twinkle 8s infinite 4s; }
+
+    /* الجسيمات الذهبية */
+    .golden-particles {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+        pointer-events: none;
+    }
+
+    .golden-particle {
+        position: absolute;
+        width: 8px;
+        height: 8px;
+        background: var(--gold);
+        border-radius: 50%;
+        animation: floatGold 20s infinite linear;
+        filter: drop-shadow(0 0 10px var(--gold));
+    }
+
+    /* إطار النصر الذهبي */
+    .victory-frame {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 95vw;
+        height: 95vh;
+        z-index: -1;
+        pointer-events: none;
+        opacity: 0.1;
+        animation: rotateFrame 40s linear infinite;
+    }
+
+    .victory-frame::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        border: 4px solid transparent;
+        border-image: var(--gradient-gold);
+        border-image-slice: 1;
+        border-radius: 30px;
+        animation: borderGlow 3s infinite alternate;
+    }
+
+    /* الهيدر المذهل */
+    .glory-header {
+        text-align: center;
+        padding: 40px 20px;
+        position: relative;
+        margin-bottom: 30px;
+    }
+
+    .crown-container {
+        position: absolute;
+        top: 10px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 80px;
+        height: 80px;
+        animation: floatCrown 6s ease-in-out infinite;
+    }
+
+    .crown {
+        width: 100%;
+        height: 100%;
+        background: var(--gradient-gold);
+        clip-path: polygon(
+            50% 0%, 61% 35%, 98% 35%, 68% 57%, 
+            79% 91%, 50% 70%, 21% 91%, 32% 57%, 
+            2% 35%, 39% 35%
+        );
+        box-shadow: 0 0 40px var(--gold);
+    }
+
+    .glory-title {
+        font-size: clamp(2.5rem, 8vw, 5rem);
+        font-weight: 900;
+        background: var(--gradient-gold);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin: 20px 0;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        line-height: 1.2;
+        text-shadow: 0 5px 15px rgba(255, 215, 0, 0.3);
+        animation: titleGlow 3s ease-in-out infinite alternate;
+    }
+
+    .glory-subtitle {
+        font-size: clamp(1rem, 3vw, 1.5rem);
+        color: var(--diamond);
+        font-weight: 300;
+        letter-spacing: 8px;
+        text-transform: uppercase;
+        animation: subtitleFade 4s ease-in-out infinite;
+    }
+
+    /* البطاقة الرئيسية - تصميم ملكي */
+    .royal-profile-card {
+        background: rgba(10, 10, 10, 0.8);
+        border-radius: 30px;
+        padding: 50px;
+        width: 95%;
+        max-width: 1400px;
+        margin: 0 auto 50px;
+        display: grid;
+        grid-template-columns: 1fr 2fr;
+        gap: 50px;
+        backdrop-filter: blur(20px);
+        border: 3px solid;
+        border-image: var(--gradient-gold);
+        border-image-slice: 1;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 
+            var(--neon-glow),
+            inset 0 0 50px rgba(255, 215, 0, 0.1);
+        transition: var(--transition);
+    }
+
+    .royal-profile-card::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: linear-gradient(
+            45deg,
+            transparent 30%,
+            rgba(255, 215, 0, 0.1) 50%,
+            transparent 70%
+        );
+        animation: shine 6s infinite linear;
+        z-index: 0;
+    }
+
+    .royal-profile-card:hover {
+        transform: translateY(-15px) scale(1.01);
+        box-shadow: 
+            0 30px 80px rgba(255, 215, 0, 0.6),
+            var(--neon-glow),
+            inset 0 0 80px rgba(255, 215, 0, 0.2);
+    }
+
+    /* الصورة الملكية */
+    .royal-image-container {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 25px;
+        z-index: 1;
+    }
+
+    .diamond-frame {
+        position: relative;
+        width: 300px;
+        height: 300px;
+        border-radius: 50%;
+        background: var(--gradient-diamond);
+        padding: 10px;
+        box-shadow: 
+            0 0 50px var(--diamond),
+            inset 0 0 30px rgba(185, 242, 255, 0.5);
+        animation: rotateDiamond 20s linear infinite;
+    }
+
+    .royal-image {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 5px solid var(--dark);
+        filter: brightness(1.1) contrast(1.1);
+        transition: var(--transition);
+    }
+
+    .diamond-frame:hover .royal-image {
+        transform: scale(1.05) rotate(5deg);
+        filter: brightness(1.2) contrast(1.2) saturate(1.5);
+    }
+
+    /* شارة الجوائز */
+    .awards-badge {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        background: var(--gradient-gold);
+        color: var(--dark);
+        padding: 12px 25px;
+        border-radius: 50px;
+        font-weight: 800;
+        font-size: 1.2rem;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        box-shadow: 0 5px 20px rgba(255, 215, 0, 0.5);
+        animation: badgePulse 2s infinite;
+        z-index: 2;
+    }
+
+    /* قسم المعلومات الملكي */
+    .royal-info {
+        display: flex;
+        flex-direction: column;
+        gap: 30px;
+        position: relative;
+        z-index: 1;
+    }
+
+    .name-title {
+        font-size: clamp(2.5rem, 5vw, 4rem);
+        background: var(--gradient-gold);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 10px;
+        line-height: 1.2;
+        text-shadow: 0 5px 15px rgba(255, 215, 0, 0.3);
+    }
+
+    .prestige-role {
+        font-size: clamp(1.3rem, 3vw, 1.8rem);
+        color: var(--diamond);
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        padding: 15px 25px;
+        background: rgba(185, 242, 255, 0.1);
+        border-radius: 20px;
+        border: 2px solid var(--diamond);
+    }
+
+    .elite-bio {
+        font-size: clamp(1rem, 2.5vw, 1.2rem);
+        line-height: 1.8;
+        color: rgba(255, 255, 255, 0.9);
+        background: rgba(255, 255, 255, 0.05);
+        padding: 25px;
+        border-radius: 20px;
+        border-left: 5px solid var(--primary);
+        backdrop-filter: blur(10px);
+    }
+
+    /* شبكة المهارات المتطورة */
+    .elite-skills {
+        background: rgba(255, 255, 255, 0.05);
+        padding: 30px;
+        border-radius: 25px;
+        backdrop-filter: blur(10px);
+    }
+
+    .elite-skills-title {
+        font-size: clamp(1.5rem, 3vw, 2rem);
+        color: var(--primary);
+        margin-bottom: 25px;
+        text-align: center;
+        position: relative;
+    }
+
+    .elite-skills-title::after {
+        content: '';
+        position: absolute;
+        bottom: -10px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 100px;
+        height: 3px;
+        background: var(--gradient-1);
+        border-radius: 3px;
+    }
+
+    .skills-matrix {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 20px;
+    }
+
+    .skill-crystal {
+        background: rgba(0, 245, 212, 0.1);
+        padding: 20px;
+        border-radius: 15px;
+        text-align: center;
+        transition: var(--transition);
+        border: 2px solid transparent;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .skill-crystal::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: linear-gradient(
+            45deg,
+            transparent 30%,
+            rgba(0, 245, 212, 0.2) 50%,
+            transparent 70%
+        );
+        animation: skillShine 3s infinite linear;
+        z-index: 0;
+    }
+
+    .skill-crystal:hover {
+        transform: translateY(-10px) scale(1.05);
+        border-color: var(--primary);
+        box-shadow: 0 15px 35px rgba(0, 245, 212, 0.3);
+    }
+
+    .skill-icon {
+        font-size: 2.5rem;
+        margin-bottom: 15px;
+        color: var(--primary);
+        z-index: 1;
+        position: relative;
+    }
+
+    /* إحصائيات الأسطورة */
+    .legend-stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 25px;
+        margin-top: 40px;
+    }
+
+    .legend-stat {
+        background: rgba(255, 255, 255, 0.05);
+        padding: 30px;
+        border-radius: 20px;
+        text-align: center;
+        transition: var(--transition);
+        border: 2px solid transparent;
+        position: relative;
+        overflow: hidden;
+        backdrop-filter: blur(10px);
+    }
+
+    .legend-stat::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 5px;
+        background: var(--gradient-1);
+    }
+
+    .legend-stat:hover {
+        transform: translateY(-15px);
+        border-color: var(--secondary);
+        box-shadow: 0 20px 40px rgba(155, 93, 229, 0.3);
+    }
+
+    .stat-glowing-number {
+        font-size: clamp(3rem, 5vw, 4.5rem);
+        font-weight: 900;
+        background: var(--gradient-1);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        display: block;
+        line-height: 1;
+        margin-bottom: 10px;
+        text-shadow: 0 5px 15px rgba(0, 245, 212, 0.3);
+        animation: numberGlow 2s infinite alternate;
+    }
+
+    .stat-prestige-label {
+        font-size: clamp(0.9rem, 2vw, 1.1rem);
+        color: var(--light);
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        font-weight: 600;
+    }
+
+    /* روابط التواصل الأسطورية */
+    .legend-social {
+        display: flex;
+        justify-content: center;
+        gap: 25px;
+        margin-top: 40px;
+        flex-wrap: wrap;
+    }
+
+    .social-crown {
+        width: 70px;
+        height: 70px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--gradient-1);
+        color: var(--dark);
+        font-size: 1.8rem;
+        transition: var(--transition);
+        position: relative;
+        overflow: hidden;
+        text-decoration: none;
+        box-shadow: 0 10px 25px rgba(0, 245, 212, 0.3);
+    }
+
+    .social-crown::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: var(--gradient-2);
+        opacity: 0;
+        transition: var(--transition);
+    }
+
+    .social-crown:hover {
+        transform: translateY(-10px) rotate(15deg);
+        box-shadow: 
+            0 20px 40px rgba(155, 93, 229, 0.5),
+            inset 0 0 30px rgba(255, 255, 255, 0.3);
+    }
+
+    .social-crown:hover::before {
+        opacity: 1;
+    }
+
+    .social-crown i {
+        position: relative;
+        z-index: 1;
+    }
+
+    /* طبقات التأثيرات */
+    .effects-layer {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: -1;
+    }
+
+    .floating-element {
+        position: absolute;
+        background: var(--gradient-1);
+        border-radius: 50%;
+        animation: floatRandom 20s infinite linear;
+        opacity: 0.2;
+        filter: blur(10px);
+    }
+
+    /* الرسوم المتحركة */
+    @keyframes floatCrown {
+        0%, 100% { transform: translateX(-50%) translateY(0) rotate(0deg); }
+        25% { transform: translateX(-50%) translateY(-20px) rotate(5deg); }
+        50% { transform: translateX(-50%) translateY(0) rotate(0deg); }
+        75% { transform: translateX(-50%) translateY(-10px) rotate(-5deg); }
+    }
+
+    @keyframes titleGlow {
+        0% { text-shadow: 0 5px 15px rgba(255, 215, 0, 0.3); }
+        100% { text-shadow: 0 5px 30px rgba(255, 215, 0, 0.6), 0 0 40px rgba(255, 215, 0, 0.4); }
+    }
+
+    @keyframes rotateFrame {
+        0% { transform: translate(-50%, -50%) rotate(0deg); }
+        100% { transform: translate(-50%, -50%) rotate(360deg); }
+    }
+
+    @keyframes borderGlow {
+        0% { box-shadow: 0 0 30px rgba(255, 215, 0, 0.3); }
+        100% { box-shadow: 0 0 60px rgba(255, 215, 0, 0.6), 0 0 100px rgba(255, 215, 0, 0.4); }
+    }
+
+    @keyframes shine {
+        0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+        100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+    }
+
+    @keyframes floatGold {
+        0% { transform: translateY(100vh) rotate(0deg); }
+        100% { transform: translateY(-100vh) rotate(360deg); }
+    }
+
+    @keyframes rotateDiamond {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+    }
+
+    @keyframes badgePulse {
+        0%, 100% { transform: scale(1); box-shadow: 0 5px 20px rgba(255, 215, 0, 0.5); }
+        50% { transform: scale(1.05); box-shadow: 0 8px 30px rgba(255, 215, 0, 0.8); }
+    }
+
+    @keyframes numberGlow {
+        0% { filter: brightness(1); }
+        100% { filter: brightness(1.3); }
+    }
+
+    @keyframes skillShine {
+        0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+        100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+    }
+
+    @keyframes floatRandom {
+        0% { transform: translate(0, 0) rotate(0deg); }
+        33% { transform: translate(30vw, 30vh) rotate(120deg); }
+        66% { transform: translate(-20vw, 60vh) rotate(240deg); }
+        100% { transform: translate(0, 0) rotate(360deg); }
+    }
+
+    @keyframes twinkle {
+        0%, 100% { opacity: 0.2; transform: scale(1); }
+        50% { opacity: 1; transform: scale(1.1); }
+    }
+
+    @keyframes subtitleFade {
+        0%, 100% { opacity: 0.5; }
+        50% { opacity: 1; }
+    }
+
+    /* ==================== وسائط الاستجابة الشاملة ==================== */
+    
+    /* شاشات كبيرة جداً */
+    @media (min-width: 1920px) {
+        .royal-profile-card {
+            max-width: 1600px;
+            padding: 60px;
+        }
+        
+        .diamond-frame {
+            width: 350px;
+            height: 350px;
+        }
+    }
+
+    /* أجهزة كمبيوتر محمولة */
+    @media (max-width: 1200px) {
+        .royal-profile-card {
+            gap: 40px;
+            padding: 40px;
+        }
+        
+        .diamond-frame {
+            width: 250px;
+            height: 250px;
+        }
+    }
+
+    /* أجهزة لوحية */
+    @media (max-width: 992px) {
+        .royal-profile-card {
+            grid-template-columns: 1fr;
+            text-align: center;
+            gap: 40px;
+        }
+        
+        .prestige-role {
+            justify-content: center;
+        }
+        
+        .skills-matrix {
+            grid-template-columns: repeat(2, 1fr);
+        }
+        
+        .legend-stats {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    /* هواتف كبيرة */
+    @media (max-width: 768px) {
+        .royal-profile-card {
+            padding: 30px;
+            width: 98%;
+        }
+        
+        .diamond-frame {
+            width: 200px;
+            height: 200px;
+        }
+        
+        .crown-container {
+            width: 60px;
+            height: 60px;
+        }
+        
+        .glory-title {
+            font-size: 2.5rem;
+        }
+        
+        .name-title {
+            font-size: 2rem;
+        }
+        
+        .skills-matrix {
+            grid-template-columns: 1fr;
+        }
+        
+        .legend-stats {
+            grid-template-columns: 1fr;
+        }
+        
+        .social-crown {
+            width: 60px;
+            height: 60px;
+            font-size: 1.5rem;
+        }
+        
+        /* تحسين الأداء على الهواتف */
+        .effects-layer,
+        .floating-element {
+            display: none;
+        }
+    }
+
+    /* هواتف متوسطة */
+    @media (max-width: 576px) {
+        .royal-profile-card {
+            padding: 25px;
+            border-radius: 25px;
+        }
+        
+        .diamond-frame {
+            width: 180px;
+            height: 180px;
+        }
+        
+        .glory-title {
+            font-size: 2rem;
+            margin: 10px 0;
+        }
+        
+        .glory-subtitle {
+            font-size: 0.9rem;
+            letter-spacing: 4px;
+        }
+        
+        .name-title {
+            font-size: 1.8rem;
+        }
+        
+        .prestige-role {
+            font-size: 1rem;
+            padding: 12px 20px;
+        }
+        
+        .elite-bio {
+            padding: 20px;
+            font-size: 0.95rem;
+        }
+        
+        .awards-badge {
+            padding: 8px 15px;
+            font-size: 0.9rem;
+        }
+    }
+
+    /* هواتف صغيرة */
+    @media (max-width: 480px) {
+        .royal-profile-card {
+            padding: 20px;
+            border-width: 2px;
+        }
+        
+        .diamond-frame {
+            width: 150px;
+            height: 150px;
+        }
+        
+        .glory-header {
+            padding: 30px 15px;
+        }
+        
+        .crown-container {
+            width: 50px;
+            height: 50px;
+        }
+        
+        .glory-title {
+            font-size: 1.8rem;
+        }
+        
+        .name-title {
+            font-size: 1.6rem;
+        }
+        
+        .elite-skills {
+            padding: 20px;
+        }
+        
+        .skill-crystal {
+            padding: 15px;
+        }
+        
+        .legend-stat {
+            padding: 25px;
+        }
+        
+        .stat-glowing-number {
+            font-size: 2.5rem;
+        }
+        
+        .social-crown {
+            width: 55px;
+            height: 55px;
+            font-size: 1.3rem;
+        }
+    }
+
+    /* هواتف صغيرة جداً */
+    @media (max-width: 375px) {
+        .royal-profile-card {
+            padding: 15px;
+            border-radius: 20px;
+        }
+        
+        .diamond-frame {
+            width: 130px;
+            height: 130px;
+        }
+        
+        .glory-title {
+            font-size: 1.5rem;
+        }
+        
+        .glory-subtitle {
+            font-size: 0.8rem;
+            letter-spacing: 3px;
+        }
+        
+        .name-title {
+            font-size: 1.4rem;
+        }
+        
+        .stat-glowing-number {
+            font-size: 2rem;
+        }
+        
+        .social-crown {
+            width: 50px;
+            height: 50px;
+            font-size: 1.2rem;
+        }
+    }
+
+    /* الشاشات الأفقية */
+    @media (max-height: 600px) and (orientation: landscape) {
+        .glory-header {
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .royal-profile-card {
+            margin-bottom: 30px;
+            gap: 30px;
+        }
+        
+        .diamond-frame {
+            width: 150px;
+            height: 150px;
+        }
+        
+        .crown-container {
+            width: 50px;
+            height: 50px;
+        }
+    }
+
+    /* دعم الأجهزة القديمة */
+    @supports not (backdrop-filter: blur(20px)) {
+        .royal-profile-card,
+        .elite-skills,
+        .legend-stat {
+            background: rgba(10, 10, 10, 0.95);
+        }
+    }
+
+    /* تحسينات اللمس */
+    @media (hover: none) and (pointer: coarse) {
+        .royal-profile-card:hover,
+        .skill-crystal:hover,
+        .legend-stat:hover,
+        .social-crown:hover {
+            transform: none;
+        }
+        
+        .royal-profile-card:active,
+        .skill-crystal:active,
+        .legend-stat:active,
+        .social-crown:active {
+            transform: scale(0.98);
+        }
+    }
+ 

@@ -1,0 +1,237 @@
+        :root {
+            --primary: #2E8B57;
+            --secondary: #1a5276;
+            --accent: #27ae60;
+            --light: #f8f9fa;
+            --dark: #2c3e50;
+            --gradient: linear-gradient(135deg, var(--primary), var(--secondary));
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4efe9 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+
+
+        /* المحتوى الرئيسي */
+        main {
+            flex: 1;
+            padding: 3.5rem 1rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        section {
+            background: white;
+            border-radius: 18px;
+            padding: 2.8rem;
+            margin-top: 6rem;
+            margin-left: 10rem;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.07);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            position: relative;
+            overflow: hidden;
+        }
+
+        section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 5px;
+            height: 100%;
+            background: var(--gradient);
+        }
+
+        section:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            color: var(--secondary);
+            margin-bottom: 1.8rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 3px solid var(--accent);
+            font-size: 2rem;
+            font-weight: 700;
+            position: relative;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            right: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--primary);
+        }
+
+        .intro p {
+            font-size: 1.25rem;
+            line-height: 1.9;
+            color: #444;
+            text-align: justify;
+            margin-bottom: 1.5rem;
+        }
+
+        .intro strong {
+            color: var(--primary);
+            font-weight: 700;
+            background: linear-gradient(transparent 70%, rgba(46, 139, 87, 0.2) 70%);
+            padding: 0 2px;
+        }
+
+        .links a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            padding: 0.3rem 0.7rem;
+            border-radius: 6px;
+            position: relative;
+        }
+
+        .links a::before {
+            content: '🔗';
+            margin-left: 5px;
+        }
+
+        .links a:hover {
+            color: white;
+            background: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        .message p {
+            margin-bottom: 1.8rem;
+            font-size: 1.15rem;
+            line-height: 1.8;
+            color: #555;
+            position: relative;
+            padding-right: 1.5rem;
+        }
+
+        .message p::before {
+            content: '»';
+            position: absolute;
+            right: 0;
+            color: var(--accent);
+            font-size: 1.5rem;
+        }
+
+
+        .back-link a:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+            padding-right: 2.5rem;
+            padding-left: 1.7rem;
+        }
+
+        /* تأثيرات إضافية */
+        .highlight {
+            background: linear-gradient(120deg, transparent 0%, transparent 85%, rgba(46, 139, 87, 0.15) 85%, transparent 100%);
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+        }
+
+        .feature-box {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .feature {
+            flex: 1;
+            min-width: 200px;
+            background: rgba(46, 139, 87, 0.05);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border-right: 4px solid var(--primary);
+            transition: all 0.3s ease;
+        }
+
+        .feature:hover {
+            transform: translateX(-5px);
+            background: rgba(46, 139, 87, 0.1);
+        }
+
+        .feature h3 {
+            color: var(--secondary);
+            margin-bottom: 0.8rem;
+            font-size: 1.3rem;
+        }
+
+        /* التجاوب مع الشاشات المختلفة */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.3rem;
+            }
+            
+            .header p {
+                font-size: 1.2rem;
+            }
+            
+            .navbar {
+                gap: 1rem;
+            }
+            
+            .navbar a {
+                padding: 0.6rem 1.2rem;
+                font-size: 1rem;
+            }
+            
+            section {
+                padding: 2rem;
+            }
+            
+            main {
+                padding: 2.5rem 1rem;
+            }
+            
+            h2 {
+                font-size: 1.7rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header {
+                padding: 2.5rem 1rem;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .navbar {
+                flex-direction: column;
+                align-items: center;
+                gap: 0.7rem;
+            }
+            
+            section {
+                padding: 1.5rem;
+            }
+            
+            .feature-box {
+                flex-direction: column;
+            }
+        }

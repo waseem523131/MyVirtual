@@ -1,0 +1,361 @@
+{% extends 'sidebar.html' %}
+{% block content %}
+{% load static %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'css/style_profile.css' %}">
+
+
+
+ <div class="cosmic-background"></div>
+
+ <div class="stars-layer-1" id="stars1"></div>
+<div class="stars-layer-2" id="stars2"></div>
+<div class="stars-layer-3" id="stars3"></div>
+
+ <div class="golden-particles" id="goldenParticles"></div>
+
+ <div class="victory-frame"></div>
+
+ <div class="effects-layer" id="effectsLayer"></div>
+
+ <header class="glory-header">
+    <div class="crown-container">
+        <div class="crown"></div>
+    </div>
+    <h1 class="glory-title">{{ user.get_full_name|default:user.username }}</h1>
+    <p class="glory-subtitle">{{ user.email }}</p>
+</header>
+
+<!-- المحتوى الرئيسي -->
+<main>
+    <div class="royal-profile-card">
+        <div class="awards-badge">#1 Winner</div>
+        
+        <div class="royal-image-container">
+            <div class="diamond-frame">
+                <div class="avatar-placeholder">
+                    <i class="fas fa-user"></i>
+                    <span class="avatar-initials">{{ user.get_full_name|default:user.username|first|upper }}</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="royal-info">
+            <h1 class="name-title">{{ user.get_full_name|default:user.username }}</h1>
+            
+            <div class="prestige-role">
+                 <i class="fas fa-user-circle"></i>
+                {% if user.is_staff %}
+                    <span>مدير النظام</span>
+                {% elif user.is_verified %}
+                    <span>عضو موثق</span>
+                {% else %}
+                    <span>عضو نشط</span>
+                {% endif %}
+            </div>
+            <div class="user-details-grid">
+                <div class="detail-item">
+                    <i class="fas fa-envelope"></i>
+                    <div>
+                        <span class="detail-label">البريد الإلكتروني</span>
+                        <span class="detail-value">{{ user.email }}</span>
+                    </div>
+                </div>
+                {% if user.phone_number %}
+                <div class="detail-item">
+                    <i class="fas fa-phone"></i>
+                    <div>
+                        <span class="detail-label">رقم الهاتف</span>
+                        <span class="detail-value">{{ user.phone_number }}</span>
+                    </div>
+                </div>
+                {% endif %}
+                {% if user.date_joined %}
+                <div class="detail-item">
+                    <i class="fas fa-calendar-alt"></i>
+                    <div>
+                        <span class="detail-label">تاريخ الانضمام</span>
+                        <span class="detail-value">{{ user.date_joined|date:"d M Y" }}</span>
+                    </div>
+                </div>
+                {% endif %}
+                {% if user.date_of_birth %}
+                <div class="detail-item">
+                    <i class="fas fa-birthday-cake"></i>
+                    <div>
+                        <span class="detail-label">تاريخ الميلاد</span>
+                        <span class="detail-value">{{ user.date_of_birth|date:"d M Y" }}</span>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+
+            <div class="elite-bio">
+                أسطورة الأمن السيبراني العالمية، قائد في حماية الفضاء الإلكتروني، حائز على جوائز عالمية في أمن المعلومات. 
+                متخصص في تأمين الأنظمة الحرجة وحماية البيانات الحساسة من الهجمات المتطورة.
+                <br><br>
+                <strong>المهمة:</strong> بناء عالم رقمي آمن للجميع
+                <br>
+                <strong>الشعار:</strong "التحصين قبل الاختراق">
+            </div>
+
+            <div class="elite-skills">
+                <h2 class="elite-skills-title">المهارات الأسطورية</h2>
+                <div class="skills-matrix">
+                    <div class="skill-crystal">
+                        <i class="fas fa-shield-alt skill-icon"></i>
+                        <h3>أمن الشبكات</h3>
+                        <p>تأمين متقدم للبنى التحتية</p>
+                    </div>
+                    <div class="skill-crystal">
+                        <i class="fas fa-bug skill-icon"></i>
+                        <h3>اختبار الاختراق</h3>
+                        <p>اكتشاف الثغرات الأمنية</p>
+                    </div>
+                    <div class="skill-crystal">
+                        <i class="fas fa-database skill-icon"></i>
+                        <h3>تأمين البيانات</h3>
+                        <p>حماية المعلومات الحساسة</p>
+                    </div>
+                    <div class="skill-crystal">
+                        <i class="fas fa-user-secret skill-icon"></i>
+                        <h3>التحقيق الجنائي</h3>
+                        <p>تحليل الهجمات الإلكترونية</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="legend-stats">
+                <div class="legend-stat">
+                    <span class="stat-glowing-number">{{ user.orders.count|default:0 }}</span>
+                    <span class="stat-prestige-label">الطلبات</span>
+                </div>
+                <div class="legend-stat">
+                    <span class="stat-glowing-number">{% if user.is_verified %}✓{% else %}—{% endif %}</span>
+                    <span class="stat-prestige-label">الحالة</span>
+                </div>
+                <div class="legend-stat">
+                    <span class="stat-glowing-number">{{ user.date_joined|timesince|default:"جديد" }}</span>
+                    <span class="stat-prestige-label">عضو منذ</span>
+                </div>
+                <div class="legend-stat">
+                    <span class="stat-glowing-number">{% if user.is_active %}نشط{% else %}غير نشط{% endif %}</span>
+                    <span class="stat-prestige-label">الحساب</span>
+                </div>
+            </div>
+
+            <div class="legend-social">
+                <a href="#" class="social-crown">
+                    <i class="fab fa-linkedin"></i>
+                </a>
+                <a href="#" class="social-crown">
+                    <i class="fab fa-github"></i>
+                </a>
+                <a href="#" class="social-crown">
+                    <i class="fab fa-twitter"></i>
+                </a>
+                <a href="#" class="social-crown">
+                    <i class="fab fa-instagram"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+</main>
+<div class="profile-actions">
+    <a href="{% url 'logout' %}" class="logout-btn">
+        <i class="fas fa-sign-out-alt"></i>
+        <span>تسجيل الخروج</span>
+    </a>
+    {% if user.is_staff %}
+    <a href="/admin/" class="admin-btn">
+        <i class="fas fa-cog"></i>
+        <span>لوحة التحكم</span>
+    </a>
+    {% endif %}>
+</div>
+
+<script>
+    // إنشاء النجوم المتعددة الطبقات
+    function createStars(layerId, count, size) {
+        const layer = document.getElementById(layerId);
+        for (let i = 0; i < count; i++) {
+            const star = document.createElement('div');
+            star.classList.add('star');
+            star.style.width = `${Math.random() * size + 1}px`;
+            star.style.height = star.style.width;
+            star.style.left = `${Math.random() * 100}%`;
+            star.style.top = `${Math.random() * 100}%`;
+            layer.appendChild(star);
+        }
+    }
+
+    // إنشاء جسيمات ذهبية
+    function createGoldenParticles() {
+        const container = document.getElementById('goldenParticles');
+        const count = window.innerWidth < 768 ? 20 : 40;
+        
+        for (let i = 0; i < count; i++) {
+            const particle = document.createElement('div');
+            particle.classList.add('golden-particle');
+            
+            // حجم عشوائي
+            const size = Math.random() * 4 + 4;
+            particle.style.width = `${size}px`;
+            particle.style.height = `${size}px`;
+            
+            // موقع عشوائي
+            particle.style.left = `${Math.random() * 100}%`;
+            
+            // مدة عشوائية
+            const duration = Math.random() * 30 + 20;
+            const delay = Math.random() * 10;
+            particle.style.animationDuration = `${duration}s`;
+            particle.style.animationDelay = `${delay}s`;
+            
+            // شفافية عشوائية
+            particle.style.opacity = Math.random() * 0.5 + 0.3;
+            
+            container.appendChild(particle);
+        }
+    }
+
+    // إنشاء تأثيرات عائمة
+    function createFloatingEffects() {
+        const container = document.getElementById('effectsLayer');
+        const count = window.innerWidth < 768 ? 5 : 10;
+        
+        for (let i = 0; i < count; i++) {
+            const element = document.createElement('div');
+            element.classList.add('floating-element');
+            
+            // حجم عشوائي
+            const size = Math.random() * 200 + 50;
+            element.style.width = `${size}px`;
+            element.style.height = `${size}px`;
+            
+            // موقع عشوائي
+            element.style.left = `${Math.random() * 100}%`;
+            element.style.top = `${Math.random() * 100}%`;
+            
+            // مدة عشوائية
+            const duration = Math.random() * 40 + 20;
+            element.style.animationDuration = `${duration}s`;
+            
+            container.appendChild(element);
+        }
+    }
+
+    // تأثيرات التفاعل مع الصورة
+    const imageFrame = document.querySelector('.diamond-frame');
+    const image = document.querySelector('.royal-image');
+    
+    imageFrame.addEventListener('mouseenter', () => {
+        image.style.transform = 'scale(1.05) rotate(5deg)';
+        image.style.filter = 'brightness(1.2) contrast(1.2) saturate(1.5)';
+    });
+    
+    imageFrame.addEventListener('mouseleave', () => {
+        image.style.transform = 'scale(1) rotate(0deg)';
+        image.style.filter = 'brightness(1.1) contrast(1.1)';
+    });
+
+    // تأثيرات النقر
+    document.querySelectorAll('.skill-crystal, .legend-stat, .social-crown').forEach(element => {
+        element.addEventListener('click', function(e) {
+            // إنشاء تأثير موجة
+            const wave = document.createElement('div');
+            wave.style.position = 'absolute';
+            wave.style.borderRadius = '50%';
+            wave.style.background = 'rgba(0, 245, 212, 0.3)';
+            wave.style.transform = 'scale(0)';
+            wave.style.animation = 'ripple 0.6s linear';
+            
+            const rect = this.getBoundingClientRect();
+            const size = Math.max(rect.width, rect.height);
+            wave.style.width = wave.style.height = `${size}px`;
+            wave.style.left = `${e.clientX - rect.left - size/2}px`;
+            wave.style.top = `${e.clientY - rect.top - size/2}px`;
+            
+            this.style.position = 'relative';
+            this.appendChild(wave);
+            
+            setTimeout(() => wave.remove(), 600);
+        });
+    });
+
+    // كود CSS للتموج
+    const rippleStyle = document.createElement('style');
+    rippleStyle.textContent = `
+        @keyframes ripple {
+            to {
+                transform: scale(2);
+                opacity: 0;
+            }
+        }
+    `;
+    document.head.appendChild(rippleStyle);
+
+    // تهيئة الصفحة
+    document.addEventListener('DOMContentLoaded', function() {
+        // إنشاء النجوم
+        createStars('stars1', 100, 3);
+        createStars('stars2', 150, 2);
+        createStars('stars3', 200, 1);
+        
+        // إنشاء الجسيمات
+        createGoldenParticles();
+        createFloatingEffects();
+        
+        // تأثير كتابة العنوان
+        const title = document.querySelector('.glory-title');
+        const originalText = title.textContent;
+        title.textContent = '';
+        
+        let i = 0;
+        function typeWriter() {
+            if (i < originalText.length) {
+                title.textContent += originalText.charAt(i);
+                i++;
+                setTimeout(typeWriter, 100);
+            }
+        }
+        typeWriter();
+        
+        // تأثير الأرقام المتحركة
+        const statNumbers = document.querySelectorAll('.stat-glowing-number');
+        statNumbers.forEach(stat => {
+            const target = parseInt(stat.textContent);
+            let current = 0;
+            const increment = target / 30;
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    current = target;
+                    clearInterval(timer);
+                }
+                stat.textContent = Math.floor(current) + (stat.textContent.includes('%') ? '%' : '+');
+            }, 50);
+        });
+    });
+
+    // إعادة إنشاء التأثيرات عند تغيير الحجم
+    let resizeTimeout;
+    window.addEventListener('resize', function() {
+        clearTimeout(resizeTimeout);
+        resizeTimeout = setTimeout(function() {
+            // مسح العناصر القديمة
+            ['stars1', 'stars2', 'stars3', 'goldenParticles', 'effectsLayer'].forEach(id => {
+                document.getElementById(id).innerHTML = '';
+            });
+            
+            // إعادة الإنشاء
+            createStars('stars1', window.innerWidth < 768 ? 50 : 100, 3);
+            createStars('stars2', window.innerWidth < 768 ? 75 : 150, 2);
+            createStars('stars3', window.innerWidth < 768 ? 100 : 200, 1);
+            createGoldenParticles();
+            createFloatingEffects();
+        }, 300);
+    });
+</script>
+{% endblock content %}

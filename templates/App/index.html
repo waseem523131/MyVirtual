@@ -1,0 +1,60 @@
+{% extends 'sidebar.html' %}
+{% load static %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'css/style_index.css' %}">
+<div class="sky" id="sky"></div>
+<div class="stars" id="stars"></div>
+<div class="sun" id="sun"></div>
+<div class="moon" id="moon"></div>
+<button id="toggle-animation" class="vibrate">Toggle Animation</button>
+
+<main class="main-sections">
+  
+  <!-- عرض التصنيفات الديناميكية -->
+  {% if categories %}
+    {% for category in categories %}
+      <div class="section-card vibrate">
+          {% if category.image %}
+            <img src="{{ category.image.url }}" alt="{{ category.name }}" loading="lazy">
+          {% else %}
+            <img src="{% static 'media/download.jpg' %}" alt="{{ category.name }}">
+          {% endif %}
+          <h2>{{ category.name }}</h2>
+          <a href="{% url 'category' category.slug %}" class="btn">اذهب إلى {{ category.name }}</a>
+      </div>
+    {% endfor %}
+  {% else %}
+    <!-- العرض الافتراضي إذا لم تكن هناك تصنيفات -->
+    <div class="section-card vibrate">
+        <img src="{% static 'media/download.jpg' %}" alt="التلفونات">
+        <h2>📱 التلفونات</h2>
+        <a href="{% url 'phone' %}" class="btn">اذهب للتلفونات</a>
+    </div>
+
+    <div class="section-card vibrate">
+        <img src="{% static 'media/download.jpg' %}" alt="الكمبيوترات">
+        <h2>💻 الكمبيوترات</h2>
+        <a href="{% url 'computer' %}" class="btn">اذهب للكمبيوترات</a>
+    </div>
+
+    <div class="section-card vibrate">
+        <img src="{% static 'media/download.jpg' %}" alt="الساعات">
+        <h2>⌚ الساعات</h2>
+        <a href="{% url 'houre' %}" class="btn">اذهب للساعات</a>
+    </div>
+
+    <div class="section-card vibrate">
+        <img src="{% static 'media/download.jpg' %}" alt="السماعات">
+        <h2>🎵 السماعات</h2>
+        <a href="{% url 'head' %}" class="btn">اذهب للسماعات</a>
+    </div>
+  {% endif %}
+  
+</main>
+<script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+<script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+<script src="{% static 'js/index.js' %}"></script>
+
+{% endblock content %}

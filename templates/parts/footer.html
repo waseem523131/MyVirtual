@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        
+        /* ======== الفوتر - معدل ======== */
+        footer {
+            width: calc(100% - 300px);
+            background: linear-gradient(135deg, #000000, #111111, #222222);
+            color: #ffffff;
+            text-align: center;
+            padding: 25px 0;
+            font-size: 1.2rem;
+            font-weight: 600;
+            box-shadow: 0 -6px 30px rgba(0, 0, 0, 0.9);
+            z-index: 100;
+            border-top: 3px solid var(--primary);
+            margin-left: 300px;
+            margin-top: auto; /* هذا يجعله يلتصق بالأسفل */
+            animation: footerFade 1s ease-in-out;
+            backdrop-filter: blur(8px);
+        }
+
+        footer p {
+            margin: 0;
+            text-shadow: 0 0 12px var(--primary),
+                         0 0 24px var(--primary);
+            letter-spacing: 1px;
+        }
+
+        /* ======== الأنيميشن ======== */
+        @keyframes clockGlow {
+            0% {
+                box-shadow: 0 0 35px rgba(41,253,83,0.8),
+                            0 0 60px rgba(41,253,83,0.4),
+                            inset 0 0 20px rgba(255,255,255,0.15);
+            }
+            100% {
+                box-shadow: 0 0 45px rgba(41,253,83,1),
+                            0 0 80px rgba(41,253,83,0.6),
+                            0 0 100px rgba(41,253,83,0.3),
+                            inset 0 0 25px rgba(255,255,255,0.2);
+            }
+        }
+
+        @keyframes footerFade {
+            0% { 
+                opacity: 0; 
+                transform: translateY(30px);
+            }
+            100% { 
+                opacity: 1; 
+                transform: translateY(0);
+            }
+        }
+
+        .power-glow {
+            animation: powerPulse 2s infinite alternate;
+        }
+
+        @keyframes powerPulse {
+            0% {
+                filter: brightness(1) saturate(1);
+            }
+            100% {
+                filter: brightness(1.15) saturate(1.2);
+            }
+        }
+
+        /* ======== التجاوب للشاشات الصغيرة ======== */
+        @media (max-width: 768px) {
+            .header, footer, .main-content {
+                margin-left: 0;
+                width: 100%;
+            }
+            
+            .sidebar {
+                transform: translateX(-100%);
+            }
+            
+            .sidebar.active {
+                transform: translateX(0);
+            }
+            
+            .navigation {
+                width: 95%;
+                top: 130px;
+            }
+            
+            .digital-clock {
+                top: 80px;
+                right: 15px;
+                font-size: 1.1rem;
+            }
+            
+            .main-content {
+                margin-top: 180px;
+                min-height: 300px;
+            }
+        }
+
+    </style>
+</head>
+<body>
+        <footer class="power-glow">
+        <p>{M. Waseem ayesh} 2025 متجر الجيل الجديد | جميع الحقوق محفوظة</p>
+    </footer>
+</body>
+</html>

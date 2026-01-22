@@ -1,0 +1,113 @@
+{% extends 'sidebar.html' %}
+{% block content %}
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/style_phone.css' %}">
+
+<div class="phones-container">
+    <!-- شريط البحث -->
+    <div class="search-container">
+        <form method="GET" action="{% url 'phone' %}" class="search-wrapper-form">
+            <div class="search-wrapper">
+                <input type="text" name="q" class="search-box" placeholder="ابحث عن المنتجات..." id="searchInput" value="{{ search_query|default:'' }}">
+                <button type="submit" class="search-icon-btn" style="background: none; border: none; cursor: pointer; padding: 0;">
+                    <div class="search-icon">🔍</div>
+                </button>
+            </div>
+        </form>
+
+        <div class="search-filters">
+            <button class="filter-btn active" data-filter="all">الكل</button>
+            <button class="filter-btn" data-filter="pro">Pro</button>
+            <button class="filter-btn" data-filter="max">MAX</button>
+            <button class="filter-btn" data-filter="lite">Lite</button>
+            <button class="filter-btn" data-filter="ultra">Ultra</button>
+            <button class="filter-btn" data-filter="mini">Mini</button>
+        </div>
+    </div>
+
+    <!-- شبكة المنتجات -->
+    <div class="products-grid">
+        {% for product in products %}
+        <div class="phone-card">
+            {% if product.badge %}
+                <div class="badge">{{ product.badge }}</div>
+            {% endif %}
+
+            <div class="phone-image">
+                {% if product.image %}
+                    <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                {% else %}
+                    <img src="{% static 'media/placeholder.png' %}" alt="{{ product.name }}">
+                {% endif %}
+            </div>
+
+            <h3 class="glow-text">{{ product.name }}</h3>
+
+            <div class="specs">
+                {{ product.specs|linebreaksbr }}
+            </div>
+
+            <div class="price">{{ product.price }}$</div>
+            <a href="{% url 'add_to_cart' product.id %}" class="phone-btn">
+                اشتري الآن <span class="btn-icon">🛒</span>
+            </a>
+        </div>
+        {% empty %}
+            {% if search_query %}
+                <p style="grid-column: 1 / -1; text-align: center; padding: 2rem; color: #999;">
+                    لم يتم العثور على منتجات.
+                </p>
+            {% else %}
+                <p style="grid-column: 1 / -1; text-align: center; padding: 2rem; color: #999;">
+                    لا توجد منتجات حالياً.
+                </p>
+            {% endif %}
+        {% endfor %}
+    </div>
+</div>
+
+<!-- تأثيرات الخلفية -->
+<div class="bg-animation">
+    <div class="bg-circle bg-circle-1"></div>
+    <div class="bg-circle bg-circle-2"></div>
+    <div class="bg-circle bg-circle-3"></div>
+</div>
+<script>
+    // كود البحث والتصفية
+    document.addEventListener('DOMContentLoaded', function() {
+        const searchInput = document.getElementById('searchInput');
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const cards = document.querySelectorAll('.phone-card');
+
+        function performSearch() {
+            const searchTerm = searchInput ? searchInput.value.toLowerCase().trim() : '';
+            const activeFilterBtn = document.querySelector('.filter-btn.active');
+            const activeFilter = activeFilterBtn ? activeFilterBtn.dataset.filter : 'all';
+
+            cards.forEach(card => {
+                const titleEl = card.querySelector('h3');
+                const title = titleEl ? titleEl.textContent.toLowerCase() : '';
+                const category = card.dataset.category || '';
+                const matchesSearch = searchTerm === '' || title.includes(searchTerm);
+                const matchesFilter = activeFilter === 'all' || category === activeFilter;
+
+                if (matchesSearch && matchesFilter) {
+                    card.style.display = 'flex';
+                    setTimeout(() => { card.style.opacity = '1'; card.style.transform = 'translateY(0)'; }, 10);
+                } else {
+                    card.style.opacity = '0';
+                    card.style.transform = 'translateY(10px)';
+                    setTimeout(() => { card.style.display = 'none'; }, 300);
+                }
+            });
+        }
+
+        if (searchInput) searchInput.addEventListener('input', performSearch);
+        filterButtons.forEach(button => button.addEventListener('click', () => { filterButtons.forEach(b=>b.classList.remove('active')); button.classList.add('active'); performSearch(); }));
+
+        cards.forEach((card, index) => { card.style.opacity = '0'; card.style.transform = 'translateY(20px)'; setTimeout(()=>{ card.style.transition = 'opacity 0.4s ease, transform 0.4s ease'; card.style.opacity = '1'; card.style.transform = 'translateY(0)'; }, index * 100); });
+
+        performSearch();
+    });
+</script>
+{% endblock content %}

@@ -1,0 +1,300 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/style_sidebar.css' %}">
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ALwaseem Store</title>
+
+</head>
+<body>
+    <header class="header power-glow">
+        <h1 class="site-title">ALwaseem Store</h1>
+        <p>في خدمتكم دائماً وأبداً</p>
+    </header>
+    
+    <!-- السايدبار -->
+    <div class="sidebar">
+        <div class="profile-section">
+            <div class="profile-img"><img src="" alt=""></div>
+            {% if user.is_authenticated %}
+                <div class="profile-name">{{ user.get_full_name|default:user.username }}</div>
+                <div class="profile-email">{{ user.email }}</div>
+            {% else %}
+                <div class="profile-name">زائر</div>
+                <div class="profile-email">يرجى تسجيل الدخول</div>
+            {% endif %}
+        </div>
+        
+        <ul class="sidebar-menu">
+            <!-- روابط عامة (متاحة للجميع) -->
+            <li><a href="{% url 'index' %}" class="active">
+                <ion-icon name="home-outline" class="sidebar-icon"></ion-icon>
+                الرئيسية
+            </a></li>
+            <li><a href="{% url 'phone' %}">
+                <ion-icon name="phone-portrait-outline" class="sidebar-icon"></ion-icon>
+                التلفونات
+            </a></li>
+            <li><a href="{% url 'computer' %}">
+                <ion-icon name="laptop-outline" class="sidebar-icon"></ion-icon>
+                الكمبيوترات
+            </a></li>
+            <li><a href="{% url 'houre' %}">
+                <ion-icon name="time-outline" class="sidebar-icon"></ion-icon>
+                الساعات
+            </a></li>
+            <li><a href="{% url 'head' %}">
+                <ion-icon name="headset-outline" class="sidebar-icon"></ion-icon>
+                السماعات
+            </a></li>
+            <li><a href="{% url 'about' %}">
+                <ion-icon name="information-circle-outline" class="sidebar-icon"></ion-icon>
+                عن المتجر
+            </a></li>
+            <li><a href="{% url 'contcat' %}">
+                <ion-icon name="call-outline" class="sidebar-icon"></ion-icon>
+                تواصل معنا
+            </a></li>
+            
+            <!-- روابط للمستخدمين المسجلين فقط -->
+            {% if user.is_authenticated %}
+                <li><a href="{% url 'user_dashboard' %}">
+                    <ion-icon name="grid-outline" class="sidebar-icon"></ion-icon>
+                    لوحة التحكم
+                </a></li>
+                <li><a href="{% url 'profile' %}">
+                    <ion-icon name="person-outline" class="sidebar-icon"></ion-icon>
+                    الملف الشخصي
+                </a></li>
+                <li><a href="{% url 'cart' %}">
+                    <ion-icon name="cart-outline" class="sidebar-icon"></ion-icon>
+                    السلة
+                </a></li>
+                <li><a href="{% url 'logout' %}">
+                    <ion-icon name="log-out-outline" class="sidebar-icon"></ion-icon>
+                    تسجيل الخروج
+                </a></li>
+            {% else %}
+                <li><a href="{% url 'login' %}">
+                    <ion-icon name="log-in-outline" class="sidebar-icon"></ion-icon>
+                    تسجيل الدخول
+                </a></li>
+                <li><a href="{% url 'register' %}">
+                    <ion-icon name="person-add-outline" class="sidebar-icon"></ion-icon>
+                    إنشاء حساب
+                </a></li>
+            {% endif %}
+            
+            <!-- روابط للأدمن فقط -->
+            {% if user.is_authenticated and user.is_staff %}
+                <li style="border-top: 1px solid rgba(255,255,255,0.1); margin-top: 10px; padding-top: 10px;">
+                    <a href="{% url 'admin_panel' %}" style="color: #ffd700;">
+                        <ion-icon name="settings-outline" class="sidebar-icon"></ion-icon>
+                        لوحة الإدارة
+                    </a>
+                </li>
+                <li><a href="/admin/" target="_blank" style="color: #ffd700;">
+                    <ion-icon name="shield-checkmark-outline" class="sidebar-icon"></ion-icon>
+                    Django Admin
+                </a></li>
+            {% endif %}
+        </ul>
+    </div>
+
+     <!-- الساعة الرقمية -->
+    <div class="digital-clock power-glow">
+        <div class="time">
+            <span id="hours">00</span>:<span id="minutes">00</span>:<span id="seconds">00</span>
+        </div>
+        <div class="date" id="date">--/--/----</div>
+    </div> 
+
+    <!-- زر toggle للجوال -->
+    <button class="sidebar-toggle" id="sidebarToggle">
+        <ion-icon name="menu-outline"></ion-icon>
+    </button>
+    </main>
+
+
+
+    <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+
+    <script>
+        // كود الساعة الرقمية
+        function updateClock() {
+            const now = new Date();
+            
+            const hours = String(now.getHours()).padStart(2, '0');
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            const seconds = String(now.getSeconds()).padStart(2, '0');
+            
+            const day = String(now.getDate()).padStart(2, '0');
+            const month = String(now.getMonth() + 1).padStart(2, '0');
+            const year = now.getFullYear();
+            
+            document.getElementById('hours').textContent = hours;
+            document.getElementById('minutes').textContent = minutes;
+            document.getElementById('seconds').textContent = seconds;
+            document.getElementById('date').textContent = `${day}/${month}/${year}`;
+        }
+        
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        // كود السايدبار للجوال
+        const sidebarToggle = document.getElementById('sidebarToggle');
+        const sidebar = document.querySelector('.sidebar');
+        
+        sidebarToggle.addEventListener('click', () => {
+            sidebar.classList.toggle('active');
+        });
+
+        // إغلاق السايدبار عند النقر خارجها (للجوال)
+        document.addEventListener('click', (e) => {
+            if (window.innerWidth <= 768 && 
+                !sidebar.contains(e.target) && 
+                !sidebarToggle.contains(e.target) && 
+                sidebar.classList.contains('active')) {
+                sidebar.classList.remove('active');
+            }
+        });
+
+    </script>
+    <script src="{% static 'js/cart.js' %}"></script>
+
+    <!-- عرض الرسائل والإشعارات -->
+    {% if messages %}
+    <div class="messages-container">
+        {% for message in messages %}
+            <div class="alert alert-{{ message.tags|default:'info' }}" role="alert">
+                {{ message }}
+                <button type="button" class="close-alert" onclick="this.parentElement.style.display='none';">&times;</button>
+            </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <style>
+        .messages-container {
+            position: fixed;
+            top: 120px;
+            right: 20px;
+            z-index: 3000;
+            max-width: 400px;
+        }
+
+        .alert {
+            padding: 15px 20px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            animation: slideIn 0.3s ease-out;
+            font-weight: 500;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .alert-info {
+            background-color: #d1ecf1;
+            color: #0c5460;
+            border-left: 4px solid #0c5460;
+        }
+
+        .alert-success {
+            background-color: #d4edda;
+            color: #155724;
+            border-left: 4px solid #28a745;
+        }
+
+        .alert-warning {
+            background-color: #fff3cd;
+            color: #856404;
+            border-left: 4px solid #ffc107;
+        }
+
+        .alert-error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border-left: 4px solid #dc3545;
+        }
+
+        .close-alert {
+            background: none;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            color: inherit;
+            padding: 0;
+            margin-left: 10px;
+        }
+
+        .close-alert:hover {
+            opacity: 0.7;
+        }
+
+        @media (max-width: 768px) {
+            .messages-container {
+                right: 10px;
+                left: 10px;
+                max-width: none;
+                top: 100px;
+            }
+
+            .alert {
+                font-size: 0.9rem;
+                padding: 12px 15px;
+            }
+        }
+    </style>
+
+    <script>
+        // إزالة الرسائل تلقائياً بعد 5 ثوانٍ
+        document.addEventListener('DOMContentLoaded', function() {
+            const alerts = document.querySelectorAll('.alert');
+            alerts.forEach(alert => {
+                setTimeout(() => {
+                    alert.style.animation = 'slideOut 0.3s ease-out forwards';
+                    setTimeout(() => {
+                        alert.style.display = 'none';
+                    }, 300);
+                }, 5000);
+            });
+        });
+
+        // إضافة animation للخروج
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideOut {
+                from {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+                to {
+                    transform: translateX(400px);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
+
+{% block content %}
+{% endblock content %}
+{% include 'parts/footer.html' %}

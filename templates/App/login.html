@@ -1,0 +1,88 @@
+{% block content %}
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/style_login.css' %}">
+<!-- خلفية الفيديو -->
+<video autoplay muted loop id="bg-video" playsinline>
+  <source src="{% static 'videos/video-bg.mp4' %}" type="video/mp4">
+  <img src="{% static 'images/video-fallback.svg' %}" alt="Background">
+</video>
+
+<div class="overlay"></div>
+<div class="container">
+  {% if messages %}
+    <div class="messages-container">
+      {% for message in messages %}
+        <div class="alert alert-{{ message.tags }}">
+          {{ message }}
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  <!-- Login form -->
+  <form method="post" action="{% url 'login' %}" class="login-form">
+    {% csrf_token %}
+    <fieldset>
+      <legend><h2>تسجيل الدخول</h2></legend>
+
+      {% if form.non_field_errors %}
+        <div class="form-errors">
+          {% for error in form.non_field_errors %}
+            <div class="error-item alert alert-error">{{ error }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+
+      {% for field in form %}
+        <div class="input-group">
+          {{ field }}
+          <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+      {% if field.help_text %}
+            <small class="help-text">{{ field.help_text|safe }}</small>
+          {% endif %}
+          {% if field.errors %}
+            <div class="field-errors">
+              {% for error in field.errors %}
+                <div class="error-item alert alert-error">{{ error }}</div>
+              {% endfor %}
+            </div>
+          {% endif %}
+        </div>
+      {% endfor %}
+
+      <p class="note">ليس لديك حساب؟ <a href="{% url 'register' %}">سجل هنا</a></p>
+
+      <button type="submit">تسجيل الدخول</button>
+    </fieldset>
+  </form>
+
+  <!-- معلومات عن نوعي المستخدمين -->
+  <div class="user-types-info" style="margin-top: 30px; padding: 20px; background: rgba(255, 255, 255, 0.1); border-radius: 10px; backdrop-filter: blur(10px);">
+    <h3 style="color: #fff; text-align: center; margin-bottom: 20px; font-size: 1.3em;">أنواع الحسابات</h3>
+    
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">
+      <!-- معلومات المستخدم العادي -->
+      <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 20px; border-radius: 10px; text-align: center; color: white;">
+        <div style="font-size: 3em; margin-bottom: 10px;">👤</div>
+        <h4 style="margin: 10px 0; font-size: 1.2em;">مستخدم عادي</h4>
+        <p style="font-size: 0.9em; opacity: 0.9; margin: 0;">
+          بعد تسجيل الدخول سيتم توجيهك إلى لوحة التحكم الخاصة بك
+        </p>
+      </div>
+
+      <!-- معلومات الأدمن -->
+      <div style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); padding: 20px; border-radius: 10px; text-align: center; color: white;">
+        <div style="font-size: 3em; margin-bottom: 10px;">👑</div>
+        <h4 style="margin: 10px 0; font-size: 1.2em;">مدير النظام (أدمن)</h4>
+        <p style="font-size: 0.9em; opacity: 0.9; margin: 0;">
+          بعد تسجيل الدخول سيتم توجيهك تلقائياً إلى لوحة الإدارة
+        </p>
+      </div>
+    </div>
+
+    <div style="margin-top: 20px; text-align: center; color: rgba(255, 255, 255, 0.8); font-size: 0.9em;">
+      <p>💡 <strong>ملاحظة:</strong> نوع حسابك يتم تحديده تلقائياً بعد تسجيل الدخول حسب صلاحياتك في النظام</p>
+    </div>
+  </div>
+</div>
+{% endblock content %}

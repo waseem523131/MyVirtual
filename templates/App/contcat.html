@@ -1,0 +1,120 @@
+{% extends 'sidebar.html' %}
+{% block content %}
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/style_contcat.css' %}">
+
+<div class="contact-container">
+    <main class="content">
+        <div class="contact-info">
+            <div class="contact-item floating" data-copy="newstore@example.com">
+                <i class="fas fa-envelope"></i>
+                <p>البريد الإلكتروني</p>
+                <p class="contact-detail">waseem@example.com</p>
+                <small>انقر للنسخ</small>
+            </div>
+            
+            <div class="contact-item floating" data-copy="777123456" style="animation-delay: 0.2s;">
+                <i class="fas fa-phone"></i>
+                <p>رقم الهاتف</p>
+                <p class="contact-detail">774014812</p>
+                <small>انقر للنسخ</small>
+            </div>
+            
+            <div class="contact-item floating" data-copy="اليمن - صنعاء" style="animation-delay: 0.4s;">
+                <i class="fas fa-map-marker-alt"></i>
+                <p>العنوان</p>
+                <p class="contact-detail">اليمن - صنعاء</p>
+                <small>انقر للنسخ</small>
+            </div>
+            
+            <div class="contact-item pulse" style="animation-delay: 0.6s;">
+                <i class="fab fa-whatsapp"></i>
+                <p>التواصل عبر واتساب</p>
+                <a href="https://wa.me/967774014812" target="_blank" class="whatsapp-btn">
+                    ابدأ المحادثة <i class="fas fa-arrow-left"></i>
+                </a>
+            </div>
+        </div>
+
+        <div class="suggestion-form">
+            {% if messages %}
+                <ul class="messages">
+                    {% for message in messages %}
+                        <li class="message {{ message.tags }}">{{ message }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+
+            <form method="post" action="{% url 'contcat' %}">
+                {% csrf_token %}
+                <label for="suggestion"><i class="fas fa-lightbulb"></i> اقتراحك</label>
+                <div id="message" class="message"></div>
+                <textarea id="suggestion" name="suggestion" rows="5" placeholder="شاركنا أفكارك واقتراحاتك..."></textarea>
+                <button type="submit" class="submit-btn">
+                    <i class="fas fa-paper-plane"></i> إرسال الاقتراح
+                </button>
+            </form>
+        </div>
+    </main>
+
+    <footer class="back-link">
+        <a href="{% url 'index' %}">
+            <i class="fas fa-arrow-right"></i> العودة إلى الصفحة الرئيسية
+        </a>
+    </footer>
+</div>
+
+<!-- تأثيرات الخلفية -->
+<div class="bg-animation">
+    <div class="circle circle-1"></div>
+    <div class="circle circle-2"></div>
+    <div class="circle circle-3"></div>
+</div>
+
+<script>
+    // وظيفة نسخ النص
+    document.querySelectorAll('.contact-item[data-copy]').forEach(item => {
+        item.addEventListener('click', function() {
+            const textToCopy = this.getAttribute('data-copy');
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(textToCopy).then(() => {
+                    this.classList.add('copied');
+                    setTimeout(() => {
+                        this.classList.remove('copied');
+                    }, 2000);
+                });
+            }
+        });
+    });
+
+    // التحقق من نموذج الاقتراح قبل الإرسال
+    const suggestionForm = document.querySelector('.suggestion-form form');
+    if (suggestionForm) {
+        suggestionForm.addEventListener('submit', function(event) {
+            const suggestionField = document.getElementById('suggestion');
+            if (suggestionField && suggestionField.value.trim() === '') {
+                event.preventDefault();
+                showMessage('يرجى كتابة اقتراح قبل الإرسال', 'error');
+            }
+        });
+    }
+
+    function showMessage(text, type) {
+        const messageDiv = document.getElementById('message');
+        if (!messageDiv) return;
+        messageDiv.textContent = text;
+        messageDiv.className = `message ${type}`;
+        messageDiv.style.display = 'block';
+    }
+
+    // تأثيرات إضافية عند التمرير
+    window.addEventListener('scroll', function() {
+        const scrolled = window.pageYOffset;
+        const parallax = document.querySelector('.bg-animation');
+        if (parallax) {
+            parallax.style.transform = `translateY(${scrolled * 0.5}px)`;
+        }
+    });
+</script>
+
+{% endblock content %}
