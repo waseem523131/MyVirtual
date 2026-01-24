@@ -233,7 +233,6 @@ def logout_view(request):
     return redirect(reverse('index'))
 
 
-@login_required(login_url='/login/')
 def add_to_cart(request, product_id):
     """إضافة منتج للسلة - يحتاج تسجيل دخول"""
     product = get_object_or_404(Product, pk=product_id)
@@ -259,7 +258,6 @@ def remove_from_cart(request, product_id):
         del cart[str(product_id)]
         request.session['cart'] = cart
     return redirect(reverse('cart'))
-
 
 @login_required(login_url='/login/')
 def cart_view(request):
